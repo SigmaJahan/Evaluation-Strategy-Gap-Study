@@ -3,8 +3,6 @@
 This package reproduces the analyses and figures for:
 `The Evaluation-Strategy Gap in Fault Diagnosis for Deep Learning Programs`.
 
-The package is organized for anonymous archival upload (e.g., anonymous Zenodo review record).
-
 ## Structure
 
 ```
@@ -114,21 +112,3 @@ python comparison/scripts/run_comparison.py \
 
 python figures/scripts/render_figures.py
 ```
-
-## Anonymous Zenodo Checklist
-
-1. Run `python scripts/preflight_check.py` and resolve all errors.
-2. Create the upload archive from the package root (preserve symlinks):
-   `cd .. && zip -r -y ICSME-Replication-Package-anon.zip ICSME-Replication-Package`
-3. Create a Zenodo record and reserve DOI ([Zenodo guide](https://help.zenodo.org/docs/deposit/manage-records/reserve-doi/)).
-4. Keep metadata anonymous for review (e.g., creator: `Anonymous Authors`; no personal homepage links).
-5. Paste the reserved DOI link into paper placeholders.
-6. Verify the paper’s anonymized artifact-access requirement against the venue policy ([ICSME 2026 Open Science Policy](https://conf.researchr.org/info/icsme-2026/open-science-policy)).
-
-## Paper Link Placeholder
-
-In paper text, use a DOI-form link form:
-
-`https://doi.org/10.5281/zenodo.XXXXXXX`
-
-Replace `XXXXXXX` with the reserved record number before submission.

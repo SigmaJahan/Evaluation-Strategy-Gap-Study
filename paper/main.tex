@@ -60,7 +60,6 @@
 \newcommand{\kb}[1]{$k{=}#1$}
 \newcommand{\ci}[2]{{\fontsize{6}{7}\selectfont[#1,\,#2]}}
 \newcommand{\findrow}{\rowcolor{gray!12}}
-\newcommand{\artifactlink}{\url{https://doi.org/10.5281/zenodo.XXXXXXX}}
 
 % RQ summary box
 \newtcolorbox{rqbox}{
@@ -567,7 +566,7 @@ training--validation accuracy gap meets or exceeds 0.1
 \end{equation}
 This threshold and computation rule originate from the DEFault corpus
 construction protocol~\cite{jahan2025default} and are applied
-identically in the replication package (\artifactlink).
+identically in the replication package.
 To isolate mismatch effects from catastrophic failures, we restrict this
 task to stable traces only (no loss explosion in any epoch).
 This task is the primary subject of RQ3.
@@ -674,7 +673,7 @@ program-level feature statistics rather than transferable fault signal.
 
 \smallskip\noindent\textbf{RQ1: Does Within-Program Evaluation Overstate Cross-Program Generalizability?}
 
-Table~\ref{tab:leakage_k5} reports \BA at \kb{5}, a representative early-epoch budget; the full $k$ sweep is in the replication package (\artifactlink).
+Table~\ref{tab:leakage_k5} reports \BA at \kb{5}, a representative early-epoch budget; the full $k$ sweep is in the replication package.
 We treat the four-class task (Layer, Hyperparameter, Loss, Optimization) as the primary estimate because each class
 appears in at least 14 programs, making program-held-out evaluation
 well-defined. The six-class task adds Activation (2~programs) and
@@ -1375,7 +1374,7 @@ AutoTrainer~\cite{autotrainer}, and
 DeepDiagnosis~\cite{wardat2022deepdiagnosis}) and evaluate them on
 \dataset under both within-program and cross-program settings on the
 four-class fault-type task at \kb{5}.
-We follow the feature definitions in the original papers and use the authors' official GitHub repositories. When artifacts permitted replication, we reproduced the headline results within a small margin; full settings are in the replication package (\artifactlink).
+We follow the feature definitions in the original papers and use the authors' official GitHub repositories. When artifacts permitted replication, we reproduced the headline results within a small margin; full settings are in the replication package.
 
 \textbf{Learning-based techniques.}
 DEFault features (21 dynamic signals $\times$ 2 summary

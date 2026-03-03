@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-upload checks for anonymous Zenodo replication package readiness."""
+"""Pre-upload checks for replication package readiness."""
 
 from __future__ import annotations
 

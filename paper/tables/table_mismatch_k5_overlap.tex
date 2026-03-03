@@ -1,0 +1,51 @@
+% table_mismatch_k5_overlap.tex — Appendix A
+\begin{table}[t]
+  \centering\small
+  \caption{Overlap-controlled \tvmm detection at \kb{5}.
+           Restricted to programs present under both
+           \CF and \OF configurations~(11 programs, \CF;
+           12 programs, \OF).
+           The qualitative pattern from Table~\ref{tab:mismatch_k5}
+           persists: \CF adds no signal; \OF generalizability gap
+           remains (0.19 cross-program AUC drop), though smaller
+           than in the full cohort, indicating sensitivity to
+           held-out program composition.}
+  \label{tab:mismatch_k5_overlap}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llcrrll@{}}
+    \toprule
+    \textbf{Config} & \textbf{Features} & \textbf{Regime}
+      & $n$ & $\pi$
+      & \textbf{\ROCAUC}
+      & \textbf{\PRAUC} \\
+    \midrule
+    \multirow{4}{*}{\CF}
+      & Baseline  & within  & 1317 & .50
+        & 0.816 \ci{0.618}{0.981}
+        & 0.855 \ci{0.659}{0.973} \\
+      & Baseline  & cross   & 1317 & .50
+        & 0.730 \ci{0.475}{0.959}
+        & 0.773 \ci{0.441}{0.921} \\
+      & $+$\CF    & within  & 1317 & .50
+        & 0.816 \ci{0.618}{0.981}
+        & 0.856 \ci{0.661}{0.974} \\
+      & $+$\CF    & cross   & 1317 & .50
+        & 0.731 \ci{0.476}{0.959}
+        & 0.774 \ci{0.442}{0.921} \\
+    \midrule
+    \multirow{4}{*}{\OF}
+      & Baseline  & within  & 410 & .42
+        & 0.899 \ci{0.704}{0.987}
+        & 0.907 \ci{0.637}{0.988} \\
+      & Baseline  & cross   & 410 & .42
+        & 0.826 \ci{0.596}{0.970}
+        & 0.830 \ci{0.491}{0.978} \\
+      & $+$\OF   & within  & 410 & .42
+        & 0.971 \ci{0.860}{0.999}
+        & 0.957 \ci{0.817}{1.000} \\
+      & $+$\OF   & cross   & 410 & .42
+        & \textbf{0.782} \ci{0.434}{0.988}
+        & \textbf{0.803} \ci{0.444}{0.987} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

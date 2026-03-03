@@ -1,0 +1,3 @@
+protocol,balanced_accuracy,label
+random,0.467975519606322,observed_true_labels
+group,0.17817983053865086,observed_true_labels

@@ -1,0 +1,53 @@
+% table_mismatch_k5.tex
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{\tvmm detection at \kb{5} on stable runs.
+           \CF adds negligible signal in both evaluation strategies.
+           \OF improves within-program \ROCAUC (0.874$\to$0.897)
+           but collapses under cross-program evaluation
+           (0.858$\to$0.612), a 0.25 generalizability gap.
+           \CF and \OF cohorts differ in size and prevalence
+           ($\pi$) and are not directly comparable across configurations;
+           the within-configuration generalizability gap is the primary measure.
+           CIs: 95\% cluster bootstrap over programs.}
+  \label{tab:mismatch_k5}
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}llcrl
+                  >{\centering\arraybackslash}p{1.9cm}
+                  >{\centering\arraybackslash}p{1.9cm}@{}}
+    \toprule
+    \textbf{Config} & \textbf{Features} & \textbf{Regime}
+      & $n$ & $\pi$
+      & \textbf{\ROCAUC}
+      & \textbf{\PRAUC} \\
+    \midrule
+    \multirow{4}{*}{\CF}
+      & Baseline     & within  & 3278 & .37
+        & 0.799 \ci{0.657}{0.918}
+        & 0.794 \ci{0.611}{0.914} \\
+      & Baseline     & cross   & 3278 & .37
+        & 0.738 \ci{0.577}{0.871}
+        & 0.632 \ci{0.410}{0.825} \\
+      & $+$\CF       & within  & 3278 & .37
+        & 0.799 \ci{0.657}{0.919}
+        & 0.794 \ci{0.611}{0.914} \\
+      & $+$\CF       & cross   & 3278 & .37
+        & 0.738 \ci{0.577}{0.872}
+        & 0.632 \ci{0.411}{0.825} \\
+    \midrule
+    \multirow{4}{*}{\OF}
+      & Baseline     & within  & 1256 & .51
+        & 0.874 \ci{0.681}{0.972}
+        & 0.922 \ci{0.709}{0.987} \\
+      & Baseline     & cross   & 1256 & .51
+        & 0.858 \ci{0.671}{0.949}
+        & 0.892 \ci{0.667}{0.974} \\
+      & $+$\OF      & within  & 1256 & .51
+        & 0.897 \ci{0.728}{0.979}
+        & 0.916 \ci{0.703}{0.987} \\
+      & $+$\OF      & cross   & 1256 & .51
+        & \textbf{0.612} \ci{0.371}{0.846}
+        & \textbf{0.566} \ci{0.267}{0.873} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

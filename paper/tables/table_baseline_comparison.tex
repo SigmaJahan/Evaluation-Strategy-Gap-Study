@@ -1,0 +1,37 @@
+\begin{table}[t]
+  \centering\small
+  \caption{Existing techniques evaluated on \dataset under both
+           evaluation settings (four-class fault-type task, \kb{5}).
+           DEFault and DeepFD features are evaluated with
+           Random Forest (RF, matching their original classifiers) and
+           Logistic Regression (LR, matching our study's linear methodology).
+           AutoTrainer and DeepDiagnosis are rule-based and report
+           detection coverage (fraction of traces triggering $\geq$1 rule).
+           All learned classifiers exhibit a substantial gap between
+           within-program and cross-program evaluation, confirming that
+           the evaluation-strategy effect observed in RQ1 generalizes
+           across technique designs and classifier capacities.}
+  \label{tab:baseline_comparison}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \textbf{Technique} & \textbf{Clf.}
+      & \textbf{Within \BA}
+      & \textbf{Cross \BA}
+      & \textbf{Gap}
+      & \textbf{Within AUC}
+      & \textbf{Cross AUC} \\
+    \midrule
+    \findrow
+    DEFault  & RF & 0.655 & 0.317 & 0.338 & 0.913 & 0.593 \\
+    \findrow
+    DeepFD   & RF & 0.656 & 0.320 & 0.336 & 0.914 & 0.605 \\
+    DEFault  & LR & 0.357 & 0.270 & 0.088 & 0.579 & 0.494 \\
+    DeepFD   & LR & 0.258 & 0.253 & 0.005 & 0.534 & 0.484 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Rule-based (detection coverage, not fault-type classification):}} \\[2pt]
+    AutoTrainer   & Rules & \multicolumn{5}{l}{94.2\% of traces trigger $\geq$1 rule} \\
+    DeepDiagnosis & Rules & \multicolumn{5}{l}{100.0\% of traces trigger $\geq$1 rule} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

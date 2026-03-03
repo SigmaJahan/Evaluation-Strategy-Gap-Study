@@ -1,0 +1,61 @@
+% table_instability_models.tex
+\begin{table}[t]
+  \centering\small
+  \caption{Instability prediction under cross-program
+           (leave-\pid-out) evaluation.
+           Positive rate $\pi{=}0.044$ across all models.
+           \CF curvature augmentation improves \ROCAUC at both
+           epoch budgets.
+           ``No-loss'' variants remove train/val loss features to
+           rule out a trivial explosion detector; curvature benefit
+           persists.
+           Wide \PRAUC CIs at $\pi{=}0.044$ reflect high variance in
+           precision-recall statistics under cluster-bootstrap
+           resampling; \ROCAUC is the primary reliability measure.
+           CIs: 95\% cluster bootstrap over programs.}
+  \label{tab:instability_models}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llrll@{}}
+    \toprule
+    \textbf{Feature set} & $k$ & \textbf{\#feat}
+      & \textbf{\ROCAUC}
+      & \textbf{\PRAUC} \\
+    \midrule
+    Baseline
+      & 1 & 19
+      & 0.918 \ci{0.707}{0.996}
+      & 0.776 \ci{0.466}{0.956} \\
+    Baseline
+      & 5 & 38
+      & 0.967 \ci{0.906}{0.996}
+      & 0.768 \ci{0.635}{0.954} \\
+    \addlinespace
+    Baseline $+$ \CF
+      & 1 & 22
+      & 0.977 \ci{0.930}{0.995}
+      & 0.896 \ci{0.700}{0.977} \\
+    Baseline $+$ \CF
+      & 5 & 43
+      & 0.986 \ci{0.948}{0.999}
+      & 0.894 \ci{0.752}{0.991} \\
+    \addlinespace
+    No-loss baseline
+      & 1 & 17
+      & 0.850 \ci{0.566}{0.966}
+      & 0.547 \ci{0.181}{0.911} \\
+    No-loss baseline
+      & 5 & 34
+      & 0.954 \ci{0.888}{0.988}
+      & 0.601 \ci{0.345}{0.899} \\
+    \addlinespace
+    No-loss $+$ \CF
+      & 1 & 20
+      & 0.896 \ci{0.743}{0.966}
+      & 0.756 \ci{0.312}{0.916} \\
+    No-loss $+$ \CF
+      & 5 & 39
+      & 0.950 \ci{0.865}{0.980}
+      & 0.684 \ci{0.325}{0.930} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

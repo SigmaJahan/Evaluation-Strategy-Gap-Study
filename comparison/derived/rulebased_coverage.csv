@@ -1,0 +1,9 @@
+technique,fault_type,total,detected,coverage
+AutoTrainer,Hyperparameter,1357,1279,0.9425202652910832
+AutoTrainer,Optimization,267,254,0.951310861423221
+AutoTrainer,Loss,991,937,0.9455095862764884
+AutoTrainer,Layer,2240,2101,0.9379464285714286
+DeepDiagnosis,Hyperparameter,1357,1357,1.0
+DeepDiagnosis,Optimization,267,267,1.0
+DeepDiagnosis,Loss,991,991,1.0
+DeepDiagnosis,Layer,2240,2240,1.0

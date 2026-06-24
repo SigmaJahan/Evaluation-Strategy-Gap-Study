@@ -1,4 +1,12 @@
+# Python
 __pycache__/
 *.pyc
+
+# OS
 .DS_Store
+
+# Generated dataset archive (rebuild with scripts/make_dynamic_feature_zip.py)
 data/Dynamic_Feature.zip
+
+# Generated figures and the rendering script (regenerated locally, not tracked)
+figures/

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Phase 1 (Dataset Audit) local reproduction script.
+# Dataset audit: schema and integrity checks over the trace corpus.
 # Usage:
-#   python run_phase1_local.py --zip /path/to/Dynamic_Feature.zip --out /path/to/output_dir
+#   python dataset_audit/scripts/run_phase1.py --zip data/Dynamic_Feature.zip --out dataset_audit
 #
 # This script is intentionally self-contained and deterministic.
 
@@ -419,100 +419,100 @@ def write_outputs(records, columns_sets_counter, zip_path: Path, out_dir: Path):
         schema_rows.append(schema + " & " + " & ".join(str(int(row[c])) for c in schema_pivot.columns) + " \\\\")
     schema_rows_tex = "\n".join(schema_rows)
 
-    report_tex = f\"\"\"\\\\documentclass[11pt]{{article}}
-\\\\usepackage[margin=1in]{{geometry}}
-\\\\usepackage{{booktabs}}
-\\\\usepackage{{graphicx}}
-\\\\usepackage{{hyperref}}
-\\\\usepackage{{microtype}}
-\\\\usepackage{{caption}}
-\\\\usepackage{{siunitx}}
+    report_tex = f"""\\documentclass[11pt]{{article}}
+\\usepackage[margin=1in]{{geometry}}
+\\usepackage{{booktabs}}
+\\usepackage{{graphicx}}
+\\usepackage{{hyperref}}
+\\usepackage{{microtype}}
+\\usepackage{{caption}}
+\\usepackage{{siunitx}}
 
-\\\\title{{Dynamic Feature Trace Corpus\\\\\\\\Phase 1: Dataset Audit and Canonicalization}}
-\\\\author{{(internal technical report)}}
-\\\\date{{\\\\today}}
+\\title{{Dynamic Feature Trace Corpus\\\\Dataset Audit}}
+\\author{{Sigma Jahan}}
+\\date{{\\today}}
 
-\\\\begin{{document}}
-\\\\maketitle
+\\begin{{document}}
+\\maketitle
 
-\\\\section{{Scope}}
-This report audits the integrity and basic structure of a training-trace corpus packaged as a single ZIP archive. Each CSV is a per-epoch log for one mutated DNN program run. Filenames follow the pattern \\\\texttt{{\\{{index\\}}\\_\\{{so\\_id\\}}\\_\\{{fault\\_category\\}}.csv}}. We focus on dataset correctness rather than modeling.
+\\section{{Scope}}
+This report audits the integrity and basic structure of a training-trace corpus packaged as a single ZIP archive. Each CSV is a per-epoch log for one mutated DNN program run. Filenames follow the pattern \\texttt{{\{{index\}}\_\{{so\_id\}}\_\{{fault\_category\}}.csv}}. We focus on dataset correctness rather than modeling.
 
-\\\\section{{Corpus overview}}
-The archive contains \\\\textbf{{{total_files}}} CSV files corresponding to \\\\textbf{{{unique_so}}} distinct programs (unique \\\\texttt{{so\\_id}}). Of these, \\\\textbf{{{non_empty}}} contain at least one epoch record and \\\\textbf{{{empty}}} are header-only logs. Files share a narrow modification-time window (min: {min_mtime.strftime('%Y-%m-%d %H:%M:%S')}; max: {max_mtime.strftime('%Y-%m-%d %H:%M:%S')}).
+\\section{{Corpus overview}}
+The archive contains \\textbf{{{total_files}}} CSV files corresponding to \\textbf{{{unique_so}}} distinct programs (unique \\texttt{{so\_id}}). Of these, \\textbf{{{non_empty}}} contain at least one epoch record and \\textbf{{{empty}}} are header-only logs. Files share a narrow modification-time window (min: {min_mtime.strftime('%Y-%m-%d %H:%M:%S')}; max: {max_mtime.strftime('%Y-%m-%d %H:%M:%S')}).
 
-\\\\subsection{{Fault taxonomy composition}}
-\\\\begin{{table}}[t]
-\\\\centering
-\\\\caption{{File counts by fault category.}}
-\\\\label{{tab:faults}}
-\\\\begin{{tabular}}{{lrrrr}}
-\\\\toprule
-Fault category & Files & Non-empty & Empty & \\\\#Programs \\\\
-\\\\midrule
+\\subsection{{Fault taxonomy composition}}
+\\begin{{table}}[t]
+\\centering
+\\caption{{File counts by fault category.}}
+\\label{{tab:faults}}
+\\begin{{tabular}}{{lrrrr}}
+\\toprule
+Fault category & Files & Non-empty & Empty & \\#Programs \\
+\\midrule
 {fault_rows_tex}
-\\\\bottomrule
-\\\\end{{tabular}}
-\\\\end{{table}}
+\\bottomrule
+\\end{{tabular}}
+\\end{{table}}
 
-\\\\subsection{{Instrumentation schemas}}
+\\subsection{{Instrumentation schemas}}
 The corpus contains exactly two distinct column schemas: an old schema (24 columns) and a new schema (31 columns). The split is: old={int(schema_counts.get('old',0))}, new={int(schema_counts.get('new',0))}.
 
-\\\\begin{{table}}[t]
-\\\\centering
-\\\\caption{{Schema $\\\\times$ fault-category file counts.}}
-\\\\label{{tab:schema_fault}}
-\\\\begin{{tabular}}{{lrrrrrr}}
-\\\\toprule
-Schema & Activation & Hyperparam. & Layer & Loss & Optim. & Reg. \\\\
-\\\\midrule
+\\begin{{table}}[t]
+\\centering
+\\caption{{Schema $\\times$ fault-category file counts.}}
+\\label{{tab:schema_fault}}
+\\begin{{tabular}}{{lrrrrrr}}
+\\toprule
+Schema & Activation & Hyperparam. & Layer & Loss & Optim. & Reg. \\
+\\midrule
 {schema_rows_tex}
-\\\\bottomrule
-\\\\end{{tabular}}
-\\\\end{{table}}
+\\bottomrule
+\\end{{tabular}}
+\\end{{table}}
 
-\\\\section{{Run length and basic integrity}}
-All non-empty logs have epochs that are contiguous integers starting at 0 (fraction = {float(non.epoch_contiguous_from0.mean()):.3f}). Figure~\\\\ref{{fig:ecdf}} shows the empirical CDF of epochs recorded (log-scale $x$-axis), stratified by schema.
+\\section{{Run length and basic integrity}}
+All non-empty logs have epochs that are contiguous integers starting at 0 (fraction = {float(non.epoch_contiguous_from0.mean()):.3f}). Figure~\\ref{{fig:ecdf}} shows the empirical CDF of epochs recorded (log-scale $x$-axis), stratified by schema.
 
-\\\\begin{{figure}}[t]
-\\\\centering
-\\\\includegraphics[width=\\\\linewidth]{{fig_epoch_length_ecdf.pdf}}
-\\\\caption{{ECDF of run length (epochs recorded), by schema.}}
-\\\\label{{fig:ecdf}}
-\\\\end{{figure}}
+\\begin{{figure}}[t]
+\\centering
+\\includegraphics[width=\\linewidth]{{fig_epoch_length_ecdf.pdf}}
+\\caption{{ECDF of run length (epochs recorded), by schema.}}
+\\label{{fig:ecdf}}
+\\end{{figure}}
 
-\\\\begin{{figure}}[t]
-\\\\centering
-\\\\includegraphics[width=\\\\linewidth]{{fig_file_size_vs_epochs.pdf}}
-\\\\caption{{File size scales with epoch count (log--log).}}
-\\\\label{{fig:size}}
-\\\\end{{figure}}
+\\begin{{figure}}[t]
+\\centering
+\\includegraphics[width=\\linewidth]{{fig_file_size_vs_epochs.pdf}}
+\\caption{{File size scales with epoch count (log--log).}}
+\\label{{fig:size}}
+\\end{{figure}}
 
-\\\\section{{Missingness and corruption indicators}}
-\\\\paragraph{{Accuracy absent for some programs.}}
-{int(((non.missing_val_acc_rows==non.n_rows) & (non.n_rows>0)).sum())} non-empty runs (covering {int(acc_missing_all.so_id.nunique())} programs) have \\\\texttt{{train\\_acc}} and \\\\texttt{{val\\_acc}} missing for all epochs.
+\\section{{Missingness and corruption indicators}}
+\\paragraph{{Accuracy absent for some programs.}}
+{int(((non.missing_val_acc_rows==non.n_rows) & (non.n_rows>0)).sum())} non-empty runs (covering {int(acc_missing_all.so_id.nunique())} programs) have \\texttt{{train\_acc}} and \\texttt{{val\_acc}} missing for all epochs.
 
-\\\\paragraph{{Rare loss/curvature corruption.}}
-Exactly {int((non.missing_train_loss_rows>0).sum())} runs have missing \\\\texttt{{train\\_loss}}/\\\\texttt{{val\\_loss}} in many epochs and contain \\\\texttt{{nan}}/\\\\texttt{{inf}} tokens in vector-valued fields. These runs correspond to \\\\texttt{{so\\_id}}=44164749 and are tagged as \\\\texttt{{Loss}} faults.
+\\paragraph{{Rare loss/curvature corruption.}}
+Exactly {int((non.missing_train_loss_rows>0).sum())} runs have missing \\texttt{{train\_loss}}/\\texttt{{val\_loss}} in many epochs and contain \\texttt{{nan}}/\\texttt{{inf}} tokens in vector-valued fields. These runs correspond to \\texttt{{so\_id}}=44164749 and are tagged as \\texttt{{Loss}} faults.
 
-\\\\paragraph{{Negative loss values.}}
+\\paragraph{{Negative loss values.}}
 {int(non.has_negative_loss.sum())} runs contain at least one negative loss value.
 
-\\\\section{{Instability definition validation}}
-Using the operational definition ``unstable $\\\\Leftrightarrow$ any epoch has \\\\texttt{{train\\_loss}} $>$ $10^6$ or \\\\texttt{{val\\_loss}} $>$ $10^6$'', the corpus contains {unstable_count} unstable non-empty runs. The global loss-explosion rate over all files is {100*unstable_count/total_files:.2f}\\\\%%.
-Figure~\\\\ref{{fig:inst}} shows the distribution of the first epoch at which explosion occurs.
+\\section{{Instability definition validation}}
+Using the operational definition ``unstable $\\Leftrightarrow$ any epoch has \\texttt{{train\_loss}} $>$ $10^6$ or \\texttt{{val\_loss}} $>$ $10^6$'', the corpus contains {unstable_count} unstable non-empty runs. The global loss-explosion rate over all files is {100*unstable_count/total_files:.2f}\\%%.
+Figure~\\ref{{fig:inst}} shows the distribution of the first epoch at which explosion occurs.
 
-\\\\begin{{figure}}[t]
-\\\\centering
-\\\\includegraphics[width=\\\\linewidth]{{fig_first_instability_epoch.pdf}}
-\\\\caption{{First epoch with loss $>$ $10^6$ concentrates at epoch~0.}}
-\\\\label{{fig:inst}}
-\\\\end{{figure}}
+\\begin{{figure}}[t]
+\\centering
+\\includegraphics[width=\\linewidth]{{fig_first_instability_epoch.pdf}}
+\\caption{{First epoch with loss $>$ $10^6$ concentrates at epoch~0.}}
+\\label{{fig:inst}}
+\\end{{figure}}
 
-\\\\section{{Reproducibility}}
-All outputs in this directory are derived deterministically from the ZIP archive with SHA256: \\\\texttt{{{zip_sha}}}.\\\\\\\\
-\\\\end{{document}}
-\"\"\"
+\\section{{Reproducibility}}
+All outputs in this directory are derived deterministically from the ZIP archive with SHA256: \\texttt{{{zip_sha}}}.\\\\
+\\end{{document}}
+"""
 
     tex_path = out_dir / "Dataset_Audit_Report.tex"
     tex_path.write_text(report_tex)

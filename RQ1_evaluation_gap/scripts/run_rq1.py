@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-Phase 2 (Leakage & Generalization) end-to-end runner.
+RQ1: evaluation-strategy gap (within-program vs cross-program generalization).
 
 Usage:
-  python run_phase2_local.py --dataset_zip /path/to/Dynamic_Feature.zip --out_dir /path/to/phase2_out
+  python RQ1_evaluation_gap/scripts/run_rq1.py \
+      --dataset_zip data/Dynamic_Feature.zip \
+      --out_dir RQ1_evaluation_gap/derived
 
 Notes:
   - The dataset zip must contain CSVs named like: <index>_<so_id>_<FaultCategory>.csv
-  - This script reads only the first 50 epochs (or fewer if run shorter).
-  - If pdflatex is installed AND Phase2_Report.tex exists in out_dir, it will compile Phase2_Report.pdf.
+  - This script reads only the first 50 epochs (or fewer if a run is shorter).
 """
 
 from __future__ import annotations

@@ -1,53 +1,52 @@
-# Replication Package (ICSME 2026)
+# The Evaluation-Strategy Gap in Fault Diagnosis for Deep Learning Programs
 
-This package reproduces the analyses and figures for:
-`The Evaluation-Strategy Gap in Fault Diagnosis for Deep Learning Programs`.
+Replication package for the ICSME 2026 paper (accepted, Research Track).
 
-## Structure
+**Author:** Sigma Jahan
 
-```
+This repository reproduces every analysis and numerical result reported in the paper. The study examines how the choice of evaluation strategy, within-program versus cross-program, changes the measured generalizability of fault-diagnosis models for deep learning programs.
+
+## Dataset
+
+The corpus lives under [data/Dynamic_Feature/](data/Dynamic_Feature/) and contains 5,542 per-run training-trace CSV files. Each file is named `<index>_<so_id>_<FaultCategory>.csv`, where `so_id` identifies the source program and `FaultCategory` is the injected fault type. After dropping empty and crash traces, 4,980 runs across 38 programs remain. Fault categories span six labels (Layer, Hyperparameter, Loss, Optimization, Activation, Regularization). The four core classes (Layer, Hyperparameter, Loss, Optimization) form the primary classification task, since each appears in at least 14 programs and supports program-held-out evaluation.
+
+Each trace records per-epoch training signals (losses, accuracies, gradient and activation statistics, Hessian-vector-product summaries, and resource counters) for the first 50 epochs.
+
+## Repository layout
+
+```text
 ICSME-Replication-Package/
-├── data/Dynamic_Feature/                      # 5,542 trace CSV files
+├── data/
+│   └── Dynamic_Feature/                 # 5,542 trace CSVs: <index>_<so_id>_<fault>.csv
+├── dataset_audit/
+│   ├── scripts/run_phase1.py            # schema and integrity audit
+│   └── column_schemas.json
 ├── RQ1_evaluation_gap/
 │   ├── scripts/
-│   │   ├── run_rq1.py
-│   │   └── run_domain_shift.py
-│   └── derived/
+│   │   ├── run_rq1.py                    # within- vs cross-program gap, k-sweep, controls
+│   │   └── run_domain_shift.py           # pairwise MMD between programs
+│   └── derived/                          # precomputed result CSVs
 ├── RQ2_instability_and_triage/
 │   ├── scripts/
-│   │   ├── run_instability.py
-│   │   ├── c1_cross_program_eval.py
-│   │   └── run_operating_points.py
+│   │   ├── run_instability.py            # early-instability detection and phenotypes
+│   │   ├── c1_cross_program_eval.py      # leave-program-out triage-rule evaluation
+│   │   └── run_operating_points.py       # precision-recall operating points
 │   └── derived/
 ├── RQ3_mismatch_and_observability/
 │   ├── scripts/
-│   │   ├── run_mismatch.py
-│   │   └── run_ablation.py
+│   │   ├── run_mismatch.py               # mismatch detection, GI vs CSI observability
+│   │   └── run_ablation.py               # feature-group ablation
 │   └── derived/
 ├── comparison/
-│   ├── scripts/run_comparison.py
+│   ├── scripts/run_comparison.py         # baselines: DEFault, DeepFD, AutoTrainer, DeepDiagnosis
 │   └── derived/
-├── figures/
-│   ├── scripts/render_figures.py
-│   └── pdf/
-├── paper/                                     # LaTeX source used in package
 ├── scripts/
-│   ├── make_dynamic_feature_zip.py
-│   └── preflight_check.py
-└── requirements.txt
+│   └── make_dynamic_feature_zip.py       # build the dataset archive the runners expect
+├── requirements.txt
+└── README.md
 ```
 
-## Canonical Entry Points
-
-Use these scripts as canonical:
-
-- `RQ1_evaluation_gap/scripts/run_rq1.py`
-- `RQ2_instability_and_triage/scripts/run_instability.py`
-- `RQ3_mismatch_and_observability/scripts/run_mismatch.py`
-- `comparison/scripts/run_comparison.py`
-- `figures/scripts/render_figures.py`
-
-Legacy aliases exist (`run_rq3.py`, `run_rq4.py`, `paper/scripts/run_c*.py`) for compatibility.
+Each `derived/` folder holds the result CSVs reported in the paper, so the tables can be inspected without rerunning the full analyses.
 
 ## Environment
 
@@ -57,19 +56,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Preflight Validation
+The code targets Python 3.10 or newer. Pinned versions used for the published numbers are listed in `RQ2_instability_and_triage/scripts/requirements.txt`.
 
-Run this before packaging/upload:
+## Reproduction
 
-```bash
-python scripts/preflight_check.py
-```
+### 1. Build the dataset archive
 
-It checks required files, path leaks, placeholder markers, and key figure-source artifacts.
-
-## Full Reproduction
-
-### 1) Build the expected ZIP input from included CSV traces
+The runners read a single zip built from the trace CSVs.
 
 ```bash
 python scripts/make_dynamic_feature_zip.py \
@@ -77,24 +70,37 @@ python scripts/make_dynamic_feature_zip.py \
   --out_zip data/Dynamic_Feature.zip
 ```
 
-### 2) Recompute RQ artifacts
+### 2. Dataset audit (optional)
 
 ```bash
-# RQ1
+python dataset_audit/scripts/run_phase1.py \
+  --zip data/Dynamic_Feature.zip \
+  --out dataset_audit
+```
+
+### 3. RQ1 — evaluation-strategy gap
+
+```bash
 python RQ1_evaluation_gap/scripts/run_rq1.py \
   --dataset_zip data/Dynamic_Feature.zip \
   --out_dir RQ1_evaluation_gap/derived
 python RQ1_evaluation_gap/scripts/run_domain_shift.py
+```
 
-# RQ2
+### 4. RQ2 — instability and triage
+
+```bash
 python RQ2_instability_and_triage/scripts/run_instability.py \
   --zip data/Dynamic_Feature.zip \
   --outdir RQ2_instability_and_triage \
   --no_latex
 python RQ2_instability_and_triage/scripts/c1_cross_program_eval.py
 python RQ2_instability_and_triage/scripts/run_operating_points.py
+```
 
-# RQ3
+### 5. RQ3 — mismatch detection and observability
+
+```bash
 python RQ3_mismatch_and_observability/scripts/run_mismatch.py \
   --dataset_zip data/Dynamic_Feature.zip \
   --out_dir RQ3_mismatch_and_observability \
@@ -102,13 +108,21 @@ python RQ3_mismatch_and_observability/scripts/run_mismatch.py \
 python RQ3_mismatch_and_observability/scripts/run_ablation.py
 ```
 
-### 3) Recompute comparison + regenerate final figures
+### 6. Comparison with existing techniques
 
 ```bash
 python comparison/scripts/run_comparison.py \
   --corpus_dir data/Dynamic_Feature \
-  --derived_dir comparison/derived \
-  --figs_dir figures/pdf
+  --derived_dir comparison/derived
+```
 
-python figures/scripts/render_figures.py
+## Citation
+
+```bibtex
+@inproceedings{jahan2026evaluation,
+  author    = {Sigma Jahan},
+  title     = {The Evaluation-Strategy Gap in Fault Diagnosis for Deep Learning Programs},
+  booktitle = {IEEE International Conference on Software Maintenance and Evolution (ICSME)},
+  year      = {2026},
+}
 ```

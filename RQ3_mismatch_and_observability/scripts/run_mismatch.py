@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 """
-Stage 4 (OOPSLA pipeline) - Observability-driven diagnosability (GI vs CSI).
+RQ3: mismatch detection and observability (GI vs CSI).
 
-This script reproduces the Phase 4 artifact from the Dynamic_Feature dataset ZIP:
-  - run-level features for early-epoch budgets k in {1,3,5,10,20,50}
+Reads the Dynamic_Feature dataset ZIP and produces:
+  - run-level features for early-epoch budgets k in {1, 3, 5, 10, 20, 50}
   - mismatch prediction results (acc_gap_too_big) for stable runs
   - random CV vs program-held-out CV (StratifiedGroupKFold by so_id)
-  - HVP-focused visuals (epoch-0 profiles + late-divergence heatmaps)
-  - LaTeX report compilation (acmart)
+  - HVP visuals (epoch-0 profiles and late-divergence heatmaps)
 
 Usage:
-  python scripts/run_phase4_local.py \
-      --dataset_zip /path/to/Dynamic_Feature-....zip \
-      --out_dir ./oopsla_phase4_observability_diagnosability
+  python RQ3_mismatch_and_observability/scripts/run_mismatch.py \
+      --dataset_zip data/Dynamic_Feature.zip \
+      --out_dir RQ3_mismatch_and_observability
 
 Notes:
-  - We avoid "old vs new schema": GI and CSI are observability contracts.
+  - GI and CSI are observability views over the same runs.
   - Stability: any epoch with train_loss > 1e6 or val_loss > 1e6.
 """
 

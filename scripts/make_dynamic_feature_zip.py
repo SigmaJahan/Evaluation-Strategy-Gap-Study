@@ -37,7 +37,10 @@ def main() -> None:
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for src in files:
-            info = zipfile.ZipInfo(filename=src.name)
+            # Store under a Dynamic_Feature/ prefix so every runner parses the
+            # entries consistently. run_rq1.py and run_instability.py match a
+            # path-prefixed pattern, while the other runners take the basename.
+            info = zipfile.ZipInfo(filename=f"Dynamic_Feature/{src.name}")
             info.date_time = (2024, 1, 1, 0, 0, 0)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16

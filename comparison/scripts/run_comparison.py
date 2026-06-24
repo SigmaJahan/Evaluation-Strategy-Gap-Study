@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Phase 5 – Comparison with Existing Techniques
-==============================================
+Comparison with existing techniques
+====================================
 Reimplements the feature extraction pipelines of four existing DL fault
 diagnosis techniques (DEFault, DeepFD, AutoTrainer, DeepDiagnosis) and
 evaluates them on DynFault under both within-program (stratified 5-fold CV)

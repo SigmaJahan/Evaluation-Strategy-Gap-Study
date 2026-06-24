@@ -1,2 +1,0 @@
-n_programs,n_runs,n_pairs,mmd_mean,mmd_median,mmd_std,mmd_min,mmd_max,mmd_q25,mmd_q75,gamma,k,features
-38,4752,703,0.7743323536488392,0.7161534569232468,0.5643008568030351,0.0,1.9332773758996633,0.2380270855543245,1.2005851079100007,0.24444251594866942,5,"train_loss_e5_mean, train_loss_e5_slope, val_loss_e5_mean, val_loss_e5_slope, train_acc_e5_mean, train_acc_e5_slope, val_acc_e5_mean, val_acc_e5_slope"

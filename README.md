@@ -1,6 +1,6 @@
-# The Evaluation-Strategy Gap in Fault Diagnosis for Deep Learning Programs
+# Evaluation-Strategy Gap in Fault Diagnosis of Deep Learning Programs
 
-Replication package for the ICSME 2026 paper (accepted, Research Track).
+Replication package for the ICSME 2026 paper (Research Track). DOI: [10.1109/ICSME67971.2026.00047](https://doi.org/10.1109/ICSME67971.2026.00047)
 
 **Author:** Sigma Jahan
 
@@ -121,8 +121,11 @@ python comparison/scripts/run_comparison.py \
 ```bibtex
 @inproceedings{jahan2026evaluation,
   author    = {Sigma Jahan},
-  title     = {The Evaluation-Strategy Gap in Fault Diagnosis for Deep Learning Programs},
-  booktitle = {IEEE International Conference on Software Maintenance and Evolution (ICSME)},
+  title     = {Evaluation-Strategy Gap in Fault Diagnosis of Deep Learning Programs},
+  booktitle = {Proceedings of the IEEE International Conference on Software Maintenance and Evolution (ICSME)},
+  address   = {Benevento, Italy},
+  pages     = {453--464},
   year      = {2026},
+  doi       = {10.1109/ICSME67971.2026.00047},
 }
 ```

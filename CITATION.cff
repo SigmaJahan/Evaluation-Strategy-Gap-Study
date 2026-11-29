@@ -6,6 +6,7 @@ authors:
   - family-names: "Jahan"
     given-names: "Sigma"
 repository-code: "https://github.com/SigmaJahan/Evaluation-Strategy-Gap-Study"
+license: MIT
 preferred-citation:
   type: conference-paper
   title: "Evaluation-Strategy Gap in Fault Diagnosis of Deep Learning Programs"

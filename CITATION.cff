@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper below."
+title: "Evaluation-Strategy Gap in Fault Diagnosis of Deep Learning Programs (replication package)"
+type: software
+authors:
+  - family-names: "Jahan"
+    given-names: "Sigma"
+repository-code: "https://github.com/SigmaJahan/Evaluation-Strategy-Gap-Study"
+preferred-citation:
+  type: conference-paper
+  title: "Evaluation-Strategy Gap in Fault Diagnosis of Deep Learning Programs"
+  authors:
+    - family-names: "Jahan"
+      given-names: "Sigma"
+  collection-title: "2026 IEEE International Conference on Software Maintenance and Evolution (ICSME)"
+  start: 453
+  end: 464
+  year: 2026
+  doi: "10.1109/ICSME67971.2026.00047"

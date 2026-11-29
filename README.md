@@ -129,3 +129,7 @@ python comparison/scripts/run_comparison.py \
   doi       = {10.1109/ICSME67971.2026.00047},
 }
 ```
+
+## License
+
+MIT (see [LICENSE](LICENSE)).

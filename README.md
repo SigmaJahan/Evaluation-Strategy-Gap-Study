@@ -6,6 +6,19 @@ Replication package for the ICSME 2026 paper (Research Track). DOI: [10.1109/ICS
 
 This repository reproduces every analysis and numerical result reported in the paper. The study examines how the choice of evaluation strategy, within-program versus cross-program, changes the measured generalizability of fault-diagnosis models for deep learning programs.
 
+<p align="center">
+  <img src="assets/study-design.png" alt="Study design. 5,542 traces from 38 programs evaluated with within-program and program-held-out splits">
+  <br>
+  <em>Study design overview.</em>
+</p>
+
+<p align="center">
+  <img src="assets/baseline-gap.png" alt="Balanced accuracy of DEFault and DeepFD under within-program and cross-program evaluation" width="45%">
+  <img src="assets/feature-ablation.png" alt="ROC-AUC under within-program and cross-program evaluation for each feature-group ablation" width="51%">
+  <br>
+  <em>Left, DEFault and DeepFD lose up to 0.34 balanced accuracy when the test program is unseen. Right, within-program ROC-AUC stays above cross-program ROC-AUC under every feature-group ablation.</em>
+</p>
+
 ## Dataset
 
 The corpus lives under [data/Dynamic_Feature/](data/Dynamic_Feature/) and contains 5,542 per-run training-trace CSV files. Each file is named `<index>_<so_id>_<FaultCategory>.csv`, where `so_id` identifies the source program and `FaultCategory` is the injected fault type. After dropping empty and crash traces, 4,980 runs across 38 programs remain. Fault categories span six labels (Layer, Hyperparameter, Loss, Optimization, Activation, Regularization). The four core classes (Layer, Hyperparameter, Loss, Optimization) form the primary classification task, since each appears in at least 14 programs and supports program-held-out evaluation.
